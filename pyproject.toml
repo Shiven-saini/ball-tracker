@@ -1,0 +1,11 @@
+[project]
+name = "track-commbox"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "opencv-python>=4.11.0.86",
+    "roboflow>=1.2.11",
+    "ultralytics>=8.3.241",
+]
