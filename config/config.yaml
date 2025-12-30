@@ -1,0 +1,24 @@
+camera:
+  fps: 120
+  
+pitch:
+  length_m: 20.12
+  width_m: 3.05
+  stump_height_m: 0.71
+  stump_width_m: 0.2286
+  
+physics:
+  gravity: 9.81
+  ball_radius_m: 0.036
+  cor: 0.75  # Coefficient of restitution
+  
+detection:
+  model_path: "../model/weights/best.pt"
+  confidence_threshold: 0.5
+  batch_size: 8
+  
+output:
+  video_codec: "mp4v"
+  draw_trajectory: true
+  draw_bounce_point: true
+  draw_prediction: true

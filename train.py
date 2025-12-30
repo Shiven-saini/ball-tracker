@@ -12,9 +12,9 @@ import os
 from pathlib import Path
 
 # Configurations
-DATASET_DIR = "Cricket-Ball-2"  # Your dataset folder
+DATASET_DIR = "cricket-3"  # Your dataset folder
 EPOCHS = 300  # Maximum epochs (will stop early if no improvement)
-BATCH_SIZE = 8  # Optimized for 8GB VRAM at 640x640
+BATCH_SIZE = 16  # Optimized for 8GB VRAM at 640x640
 IMG_SIZE = 640
 PATIENCE = 10  # Stop if no improvement for 10 epochs
 WORKERS = 4  # Data loading workers
@@ -29,7 +29,7 @@ def create_dataset_yaml():
     
     # Check if yaml already exists
     if yaml_path.exists():
-        print(f"✓ Found existing data.yaml at {yaml_path}")
+        print(f"Found existing data.yaml at {yaml_path}")
         return str(yaml_path)
     
     # Detect directory structure
@@ -51,7 +51,7 @@ def create_dataset_yaml():
         'train': train_path,
         'val': val_path,
         'names': {
-            0: 'cricket-ball'  # Modify if you have different class names
+            0: 'ball'  
         },
         'nc': 1  # Number of classes (change if needed)
     }
@@ -70,7 +70,7 @@ def create_dataset_yaml():
 # Main Training logic
 def main():
     print("=" * 60)
-    print("YOLOv11-n Cricket Ball Detection Training")
+    print("YOLOv8-m Cricket Ball Detection Training")
     print("=" * 60)
     
     # Check CUDA availability
@@ -86,11 +86,11 @@ def main():
     print("=" * 60)
     data_yaml = create_dataset_yaml()
     
-    # Load YOLOv11-n model (pretrained)
+    # Load YOLOv11-n model
     print("\n" + "=" * 60)
     print("Loading YOLOv11-n model...")
     print("=" * 60)
-    model = YOLO("yolo11n.pt")  # Downloads pretrained weights automatically
+    model = YOLO("yolov11n.pt")  # Downloads pretrained weights automatically using ultralytics package
     print("Model loaded successfully")
     
     # Training configuration
@@ -116,7 +116,7 @@ def main():
         batch=BATCH_SIZE,
         patience=PATIENCE,  # Early stopping after 10 epochs without improvement
         
-        # Optimization settings for 8GB VRAM
+        # Optimization settings for 8GB VRAM RTX 4060
         cache=False,  # Don't cache images in RAM (can enable if you have 32GB+ RAM, I have 24 GiB on my RIG)
         workers=WORKERS,
         device=0 if torch.cuda.is_available() else 'cpu',
